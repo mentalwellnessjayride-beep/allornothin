@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>All Or Nothin LLC | Enterprise Autonomous Platform</title>
+  <title>All Or Nothin LLC | Autonomous Enterprise Platform</title>
   <style>
     :root {
       --bg: #090d16;
@@ -11,6 +11,7 @@
       --card-hover: #1f2937;
       --accent-green: #10b981;
       --accent-blue: #3b82f6;
+      --accent-purple: #8b5cf6;
       --text-main: #f9fafb;
       --text-muted: #9ca3af;
       --border: #1f2937;
@@ -21,54 +22,76 @@
       background-color: var(--bg);
       color: var(--text-main);
       line-height: 1.6;
-      padding: 2rem 1rem;
     }
-    .container { max-width: 1100px; margin: 0 auto; }
     
-    header {
+    /* Navigation Bar */
+    nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 2.5rem;
+      padding: 1.25rem 2rem;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 1.5rem;
+      background: rgba(17, 24, 39, 0.8);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
-    .brand-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.025em; }
-    .brand-sub { font-size: 0.9rem; color: var(--text-muted); }
+    .nav-brand { font-size: 1.25rem; font-weight: 800; tracking: -0.02em; }
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text-main); }
     .badge-founders {
       background: rgba(59, 130, 246, 0.15);
       border: 1px solid var(--accent-blue);
       color: var(--accent-blue);
-      padding: 0.4rem 0.9rem;
+      padding: 0.35rem 0.85rem;
       border-radius: 9999px;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.05em;
     }
 
-    .hero-banner {
-      width: 100%;
-      min-height: 200px;
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
+    .container { max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem; }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem 4rem 1rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+    }
+    .hero h1 { font-size: 3rem; font-weight: 900; margin-bottom: 1rem; letter-spacing: -0.03em; }
+    .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 750px; margin: 0 auto 2rem auto; }
+    
+    /* Global Button Styles */
+    .btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 2rem;
-      padding: 2rem;
-      text-align: center;
+      padding: 0.85rem 1.75rem;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      font-size: 0.95rem;
+      cursor: pointer;
     }
-    .hero-banner h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
-    .hero-banner p { color: var(--text-muted); max-width: 600px; }
+    .btn-primary { background: var(--accent-green); color: #000; }
+    .btn-primary:hover { background: #059669; }
+    .btn-secondary { background: #1f2937; color: var(--text-main); border: 1px solid #374151; }
+    .btn-secondary:hover { background: #374151; }
+    .btn-outline { background: transparent; color: var(--accent-blue); border: 1px solid var(--accent-blue); }
+    .btn-outline:hover { background: rgba(59, 130, 246, 0.1); }
 
+    /* System Status Bar */
     .status-banner {
       background: var(--card-bg);
       border-left: 4px solid var(--accent-green);
       padding: 1.25rem 1.5rem;
       border-radius: 8px;
-      margin-bottom: 2rem;
+      margin-bottom: 3rem;
       display: flex;
       align-items: center;
       gap: 0.75rem;
@@ -80,93 +103,141 @@
       box-shadow: 0 0 8px var(--accent-green);
     }
 
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
-
+    /* Multi-Page Destinaton Grid */
+    .section-title { font-size: 1.5rem; margin-bottom: 0.5rem; font-weight: 700; }
+    .section-desc { color: var(--text-muted); margin-bottom: 2rem; }
+    
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.75rem; margin-bottom: 4rem; }
     .card {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.5rem;
-    }
-    .card-title { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
-    .card-value { font-size: 1.2rem; font-weight: 600; }
-
-    .action-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
       padding: 2rem;
-      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
     }
-    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.25rem; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.8rem 1.6rem;
-      font-weight: 600;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      font-size: 0.95rem;
+    .card:hover { transform: translateY(-3px); border-color: #374151; }
+    .card-tag { font-size: 0.75rem; font-weight: 700; color: var(--accent-blue); text-transform: uppercase; margin-bottom: 0.5rem; }
+    .card-title { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .card-text { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; flex-grow: 1; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
     }
-    .btn-primary { background: var(--accent-green); color: #000; }
-    .btn-primary:hover { background: #059669; }
-    .btn-secondary { background: #1f2937; color: var(--text-main); border: 1px solid #374151; }
-    .btn-secondary:hover { background: #374151; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <div class="brand-title">All Or Nothin LLC</div>
-        <div class="brand-sub">Autonomous Enterprise Compute & Wellness Architecture</div>
-      </div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-brand">All Or Nothin LLC</div>
+    <div class="nav-links">
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#agents">Agents</a>
+      <a href="#infrastructure">Infrastructure</a>
       <span class="badge-founders">STEALTH / FOUNDER'S MODE</span>
-    </header>
-
-    <div class="hero-banner">
-      <h2>Brand Showcase & Media Hub</h2>
-      <p>Custom media assets, interactive system nodes, and enterprise integrations active under Founder's Mode control.</p>
     </div>
+  </nav>
 
+  <div class="container">
+    <!-- Main Hero -->
+    <section class="hero">
+      <h1>Autonomous Enterprise Compute & Wellness Architecture</h1>
+      <p>Decentralized, sovereign system nodes powered by the Jai Autonomous Engine and zero-cost edge infrastructure.</p>
+      <div class="btn-group">
+        <a href="#ecosystem" class="btn btn-primary">Explore Platform Portals</a>
+        <a href="https://github.com/mentalwellnessjayride-beep/allornothin" class="btn btn-secondary" target="_blank">View GitHub Repository</a>
+      </div>
+    </section>
+
+    <!-- System Status -->
     <div class="status-banner">
       <div class="status-dot"></div>
       <div>
-        <strong>Jai Autonomous Engine Online</strong> — Edge-First Sovereignty & Decentralized System Operations Active.
+        <strong>Jai Autonomous Engine Online</strong> — Edge-First Sovereignty & Multi-Agent Node Operations Active.
       </div>
     </div>
 
-    <div class="grid-4">
-      <div class="card">
-        <div class="card-title">PRIMARY AGENT</div>
-        <div class="card-value">Jai Platform Core</div>
-      </div>
-      <div class="card">
-        <div class="card-title">SPIN-OFF ENGINE</div>
-        <div class="card-value">Jayride Journeys</div>
-      </div>
-      <div class="card">
-        <div class="card-title">SUB-AGENTS</div>
-        <div class="card-value">Lai, AAi, Sai, Dai</div>
-      </div>
-      <div class="card">
-        <div class="card-title">INFRASTRUCTURE</div>
-        <div class="card-value">Zero-Cost Edge Node</div>
-      </div>
-    </div>
+    <!-- Multi-Site / Ecosystem Destination Cards -->
+    <section id="ecosystem">
+      <h2 class="section-title">Platform Destination Portals</h2>
+      <p class="section-desc">Direct access portals across all core engines, wellness products, and partner platforms.</p>
+      
+      <div class="grid-3">
+        <!-- Jai Platform Core -->
+        <div class="card">
+          <div>
+            <div class="card-tag">Core Engine</div>
+            <div class="card-title">Jai Autonomous Platform</div>
+            <p class="card-text">Primary intelligence engine orchestrating sub-agent communication, workflow tasks, and sovereign system node management.</p>
+          </div>
+          <a href="#" class="btn btn-outline">Launch Engine Portal</a>
+        </div>
 
-    <div class="action-card">
-      <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">Enterprise Systems & Action Controls</h3>
-      <p style="color: var(--text-muted);">Direct portals to platform repositories, autonomous agents, and deployment setups.</p>
-      <div class="btn-group">
-        <a href="https://github.com/mentalwellnessjayride-beep/allornothin" class="btn btn-primary" target="_blank">Access Repository</a>
-        <a href="https://mentalwellnessjayride-beep.github.io/allornothin/" class="btn btn-secondary">Launch Jai Engine</a>
-        <a href="#" class="btn btn-secondary">Jayride Journeys Portal</a>
-        <a href="#" class="btn btn-secondary">Documentation</a>
+        <!-- Jayride Journeys -->
+        <div class="card">
+          <div>
+            <div class="card-tag" style="color: var(--accent-green);">Spin-Off Product</div>
+            <div class="card-title">Jayride Journeys</div>
+            <p class="card-text">Wellness ecosystem platform delivering customized mental health journeys and autonomous support tools.</p>
+          </div>
+          <a href="#" class="btn btn-primary">Open Jayride Portal</a>
+        </div>
+
+        <!-- Custom Cloud Infrastructure -->
+        <div class="card">
+          <div>
+            <div class="card-tag" style="color: var(--accent-purple);">Cloud Network</div>
+            <div class="card-title">allornothin.cloud</div>
+            <p class="card-text">Enterprise domain entry point hosting external microservices, secure API endpoints, and cloud management.</p>
+          </div>
+          <a href="http://allornothin.cloud/" class="btn btn-secondary" target="_blank">Visit Domain Node</a>
+        </div>
+
+        <!-- Sub-Agent Network -->
+        <div class="card">
+          <div>
+            <div class="card-tag">Autonomous Operations</div>
+            <div class="card-title">Sub-Agent Network (Lai, AAi, Sai, Dai)</div>
+            <p class="card-text">Dedicated autonomous agents handling localized processing, security validation, and task automation.</p>
+          </div>
+          <a href="#" class="btn btn-outline">Agent Console</a>
+        </div>
+
+        <!-- Zero-Cost Edge Infrastructure -->
+        <div class="card">
+          <div>
+            <div class="card-tag">Edge Architecture</div>
+            <div class="card-title">Zero-Cost Edge Infrastructure</div>
+            <p class="card-text">Resilient, high-availability edge deployment framework optimized for zero operating cost and high performance.</p>
+          </div>
+          <a href="#" class="btn btn-secondary">Architecture Docs</a>
+        </div>
+
+        <!-- Verification & Identity -->
+        <div class="card">
+          <div>
+            <div class="card-tag">Identity Security</div>
+            <div class="card-title">Verfy Identity Portal</div>
+            <p class="card-text">Identity verification and security compliance pipeline integrated for high-trust user onboarding.</p>
+          </div>
+          <a href="https://verfy.co/t/#7prlow" class="btn btn-secondary" target="_blank">Access Verfy Status</a>
+        </div>
       </div>
-    </div>
+    </section>
+
   </div>
+
+  <footer>
+    <p>&copy; 2026 All Or Nothin LLC. All Rights Reserved. Founder's Mode Stealth Operations.</p>
+  </footer>
+
 </body>
 </html>
