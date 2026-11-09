@@ -1,0 +1,67 @@
+
+services:
+  redis_state_store:
+    image: redis:alpine
+    container_name: redis_state_store
+    restart: unless-stopped
+    networks:
+      - autonomous_net
+
+  central_coordinator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: central_coordinator
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_HOST=redis_state_store
+    networks:
+      - autonomous_net
+    depends_on:
+      - redis_state_store
+
+  specialized_worker_node:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    container_name: specialized_worker_node
+    restart: unless-stopped
+    environment:
+      - REDIS_HOST=redis_state_store
+    networks:
+      - autonomous_net
+    depends_on:
+      - redis_state_store
+
+  autonomous_nginx:
+    image: nginx:alpine
+    container_name: autonomous_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certbot/conf:/etc/letsencrypt:ro
+      - ./certbot/www:/var/www/certbot:ro
+    networks:
+      - autonomous_net
+    depends_on:
+      - central_coordinator
+
+  certbot_automator:
+    image: certbot/certbot
+    container_name: certbot_automator
+    restart: unless-stopped
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12d & wait $${!}; done;'"
+    networks:
+      - autonomous_net
+
+networks:
+  autonomous_net:
+    driver: bridge

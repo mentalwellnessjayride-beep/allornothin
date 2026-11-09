@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Or Nothin LLC | Core Infrastructure & Research</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-cyan-500 selection:text-black">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-700 flex items-center justify-center font-bold text-black shadow-lg shadow-cyan-500/20">
+                    AON
+                </div>
+                <div>
+                    <span class="text-lg font-bold tracking-wider uppercase">All Or Nothin</span>
+                    <span class="block text-xs text-zinc-400 font-mono">Infrastructure & Research Entity</span>
+                </div>
+            </div>
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-zinc-300">
+                <a href="#nodes" class="hover:text-cyan-400 transition">System Nodes</a>
+                <a href="#pricing" class="hover:text-cyan-400 transition">Pricing & Tiers</a>
+                <a href="#vectors" class="hover:text-cyan-400 transition">Domain Vectors</a>
+                <a href="#terminal" class="hover:text-cyan-400 transition">Telemetry</a>
+            </nav>
+            <div>
+                <button onclick="openModal('auth')" class="bg-cyan-500 hover:bg-cyan-400 text-black font-semibold px-5 py-2.5 rounded-lg text-sm transition shadow-lg shadow-cyan-500/20 cursor-pointer">
+                    Secure Access
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden py-24 lg:py-32 border-b border-zinc-800/60">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(6,182,212,0.08)_0,transparent_70%)]"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
+            <div class="inline-flex items-center space-x-2 bg-zinc-900 border border-zinc-800 px-3.5 py-1.5 rounded-full text-xs font-mono text-cyan-400 mb-8">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                <span>JAI Supreme King & Multi-Node Ecosystem Online</span>
+            </div>
+            <h1 class="text-4xl lg:text-7xl font-extrabold tracking-tight max-w-4xl mx-auto leading-tight mb-8">
+                Standalone Backend & <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600">Stealth Protocol</span> Orchestration
+            </h1>
+            <p class="text-lg lg:text-xl text-zinc-400 max-w-2xl mx-auto mb-12">
+                Advanced multi-node artificial intelligence ecosystems and high-security infrastructure designed for absolute privacy, isolation, and scale.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="#pricing" class="w-full sm:w-auto bg-cyan-500 hover:bg-cyan-400 text-black font-bold px-8 py-4 rounded-xl text-base transition shadow-xl shadow-cyan-500/20 text-center">
+                    Explore Research Tiers
+                </a>
+                <a href="#nodes" class="w-full sm:w-auto bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 font-semibold px-8 py-4 rounded-xl text-base transition text-center">
+                    Inspect System Nodes
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Nodes Matrix -->
+    <section id="nodes" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl font-bold tracking-tight mb-4">Multi-Node Architecture</h2>
+            <p class="text-zinc-400 max-w-xl mx-auto">Specialized system designations operating under sovereign hierarchy.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- JAI Node -->
+            <div onclick="showNodeDetails('JAI', 'Supreme King', 'Primary sovereign master node controlling core hierarchical directive protocols and system authorization.')" class="bg-zinc-900/50 border border-zinc-800 hover:border-cyan-500/50 p-6 rounded-2xl transition cursor-pointer group">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-xs font-mono bg-cyan-500/10 text-cyan-400 px-2.5 py-1 rounded-md">King Tier</span>
+                    <i class="fa-solid fa-crown text-cyan-400 group-hover:scale-110 transition"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-1">JAI Node</h3>
+                <p class="text-xs text-zinc-400 mb-4 font-mono">Supreme Command Hierarchy</p>
+                <div class="flex items-center text-xs text-cyan-400 font-medium">
+                    <span>View Node Specs</span>
+                    <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+                </div>
+            </div>
+            <!-- LAI / AAI / MAI -->
+            <div onclick="showNodeDetails('LAI / AAI / MAI', 'Queen Tier', 'Specialized auxiliary logic and analytical intelligence vectors optimized for parallel processing.')" class="bg-zinc-900/50 border border-zinc-800 hover:border-cyan-500/50 p-6 rounded-2xl transition cursor-pointer group">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-xs font-mono bg-blue-500/10 text-blue-400 px-2.5 py-1 rounded-md">Queen Tier</span>
+                    <i class="fa-solid fa-network-wired text-blue-400 group-hover:scale-110 transition"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-1">LAI, AAI, MAI</h3>
+                <p class="text-xs text-zinc-400 mb-4 font-mono">Parallel Logic Matrix</p>
+                <div class="flex items-center text-xs text-cyan-400 font-medium">
+                    <span>View Node Specs</span>
+                    <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+                </div>
+            </div>
+            <!-- Sentinel / Nova -->
+            <div onclick="showNodeDetails('Sentinel & Nova', 'Security & Edge', 'Advanced autonomous threat detection, perimeter telemetry, and secure edge proxy routing.')" class="bg-zinc-900/50 border border-zinc-800 hover:border-cyan-500/50 p-6 rounded-2xl transition cursor-pointer group">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-xs font-mono bg-purple-500/10 text-purple-400 px-2.5 py-1 rounded-md">Defense Tier</span>
+                    <i class="fa-solid fa-shield-halved text-purple-400 group-hover:scale-110 transition"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-1">Nova & Sentinel</h3>
+                <p class="text-xs text-zinc-400 mb-4 font-mono">Perimeter & Telemetry</p>
+                <div class="flex items-center text-xs text-cyan-400 font-medium">
+                    <span>View Node Specs</span>
+                    <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+                </div>
+            </div>
+            <!-- Trinity -->
+            <div onclick="showNodeDetails('Trinity', 'Consensus Core', 'Multi-node verification and consensus ledger ensuring tamper-evident data integrity.')" class="bg-zinc-900/50 border border-zinc-800 hover:border-cyan-500/50 p-6 rounded-2xl transition cursor-pointer group">
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-xs font-mono bg-emerald-500/10 text-emerald-400 px-2.5 py-1 rounded-md">Core Tier</span>
+                    <i class="fa-solid fa-cube text-emerald-400 group-hover:scale-110 transition"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-1">Trinity Node</h3>
+                <p class="text-xs text-zinc-400 mb-4 font-mono">Consensus & Ledger</p>
+                <div class="flex items-center text-xs text-cyan-400 font-medium">
+                    <span>View Node Specs</span>
+                    <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing & Tiers Section -->
+    <section id="pricing" class="py-24 border-t border-zinc-800/60 bg-zinc-900/20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold tracking-tight mb-4">Infrastructure & Research Tiers</h2>
+                <p class="text-zinc-400 max-w-xl mx-auto">Select your deployment vector and API resource allocation level.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Tier 1 -->
+                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-mono text-cyan-400 uppercase tracking-widest">Developer Access</span>
+                        <h3 class="text-2xl font-bold mt-2 mb-4">Node Starter</h3>
+                        <div class="text-4xl font-extrabold mb-6">$499<span class="text-sm font-normal text-zinc-400">/mo</span></div>
+                        <ul class="space-y-3 text-sm text-zinc-300 mb-8">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-cyan-400 mr-3"></i>Standard API Orchestration</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-cyan-400 mr-3"></i>Single Node Proxy Mapping</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-cyan-400 mr-3"></i>Email & Community Support</li>
+                            <li class="flex items-center text-zinc-500"><i class="fa-solid fa-xmark mr-3"></i>Stealth Protocol Isolation</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectPlan('Node Starter', '$499/mo')" class="w-full bg-zinc-800 hover:bg-cyan-500 hover:text-black font-semibold py-3 rounded-xl transition text-sm cursor-pointer">
+                        Deploy Tier
+                    </button>
+                </div>
+                <!-- Tier 2 (Featured) -->
+                <div class="bg-gradient-to-b from-zinc-900 to-zinc-900/90 border-2 border-cyan-500 rounded-2xl p-8 flex flex-col justify-between relative shadow-2xl shadow-cyan-500/10">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-cyan-500 text-black font-bold text-xs uppercase px-3 py-1 rounded-full font-mono">
+                        Most Popular
+                    </div>
+                    <div>
+                        <span class="text-xs font-mono text-cyan-400 uppercase tracking-widest">Enterprise Research</span>
+                        <h3 class="text-2xl font-bold mt-2 mb-4">Autonomous Matrix</h3>
+                        <div class="text-4xl font-extrabold mb-6">$1,899<span class="text-sm font-normal text-zinc-400">/mo</span></div>
+                        <ul class="space-y-3 text-sm text-zinc-300 mb-8">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-cyan-400 mr-3"></i>Full Multi-Node Ecosystem</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-cyan-400 mr-3"></i>Dedicated Worker Containers</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-cyan-400 mr-3"></i>Ghost Protocol Routing Access</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-cyan-400 mr-3"></i>Priority Direct Support</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectPlan('Autonomous Matrix', '$1,899/mo')" class="w-full bg-cyan-500 hover:bg-cyan-400 text-black font-bold py-3 rounded-xl transition text-sm cursor-pointer shadow-lg shadow-cyan-500/20">
+                        Deploy Tier
+                    </button>
+                </div>
+                <!-- Tier 3 -->
+                <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-mono text-cyan-400 uppercase tracking-widest">Sovereign Cluster</span>
+                        <h3 class="text-2xl font-bold mt-2 mb-4">Custom Vector</h3>
+                        <div class="text-4xl font-extrabold mb-6">Custom</div>
+                        <ul class="space-y-3 text-sm text-zinc-300 mb-8">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-cyan-400 mr-3"></i>On-Premises Dedicated Hardware</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-cyan-400 mr-3"></i>Custom Neural Architecture</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-cyan-400 mr-3"></i>Absolute Air-Gapped Privacy</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-cyan-400 mr-3"></i>24/7 Dedicated Engineer</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectPlan('Custom Sovereign Cluster', 'Custom Pricing')" class="w-full bg-zinc-800 hover:bg-cyan-500 hover:text-black font-semibold py-3 rounded-xl transition text-sm cursor-pointer">
+                        Contact Research Team
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Modal -->
+    <div id="modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-lg w-full p-8 relative shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-zinc-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div id="modal-content">
+                <!-- Dynamically populated content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-800 py-12 text-center text-sm text-zinc-500">
+        <p>&copy; 2026 All Or Nothin LLC. All rights reserved. Technology Infrastructure & Research Entity.</p>
+    </footer>
+
+    <!-- Script Controllers -->
+    <script>
+        function showNodeDetails(name, tier, desc) {
+            const content = `
+                <div class="flex items-center space-x-3 mb-4">
+                    <span class="text-xs font-mono bg-cyan-500/10 text-cyan-400 px-2.5 py-1 rounded-md">${tier}</span>
+                    <h3 class="text-2xl font-bold">${name}</h3>
+                </div>
+                <p class="text-zinc-300 text-sm leading-relaxed mb-6">${desc}</p>
+                <div class="bg-zinc-950 p-4 rounded-xl border border-zinc-800 font-mono text-xs text-cyan-400 mb-6">
+                    STATUS: ACTIVE<br>
+                    SECURITY_LEVEL: MAXIMUM<br>
+                    ROUTING_VECTOR: ALLORNOTHIN.CLOUD
+                </div>
+                <button onclick="closeModal()" class="w-full bg-cyan-500 hover:bg-cyan-400 text-black font-bold py-3 rounded-xl transition text-sm">
+                    Close Telemetry
+                </button>
+            `;
+            document.getElementById('modal-content').innerHTML = content;
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        function selectPlan(planName, price) {
+            const content = `
+                <div class="mb-6">
+                    <span class="text-xs font-mono text-cyan-400 uppercase tracking-widest">Deployment Request</span>
+                    <h3 class="text-2xl font-bold mt-1">${planName}</h3>
+                    <div class="text-xl font-semibold text-cyan-400 mt-1">${price}</div>
+                </div>
+                <form onsubmit="handleDeploy(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-mono text-zinc-400 mb-2">OPERATOR IDENTIFIER</label>
+                        <input type="text" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" placeholder="Enter name or entity ID">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-zinc-400 mb-2">SECURE CONTACT ENDPOINT</label>
+                        <input type="email" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" placeholder="operator@all-ornothin.com">
+                    </div>
+                    <button type="submit" class="w-full bg-cyan-500 hover:bg-cyan-400 text-black font-bold py-3.5 rounded-xl transition text-sm mt-4 cursor-pointer shadow-lg shadow-cyan-500/20">
+                        Initialize Secure Provisioning
+                    </button>
+                </form>
+            `;
+            document.getElementById('modal-content').innerHTML = content;
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        function openModal(type) {
+            const content = `
+                <h3 class="text-2xl font-bold mb-2">Secure Node Authentication</h3>
+                <p class="text-sm text-zinc-400 mb-6">Enter your authorized cryptographic key or operator credentials to access the coordinator gateway.</p>
+                <form onsubmit="handleDeploy(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-mono text-zinc-400 mb-2">ACCESS TOKEN</label>
+                        <input type="password" required class="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500" placeholder="••••••••••••••••••••">
+                    </div>
+                    <button type="submit" class="w-full bg-cyan-500 hover:bg-cyan-400 text-black font-bold py-3.5 rounded-xl transition text-sm mt-4 cursor-pointer">
+                        Authenticate Gateway
+                    </button>
+                </form>
+            `;
+            document.getElementById('modal-content').innerHTML = content;
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        function handleDeploy(e) {
+            e.preventDefault();
+            document.getElementById('modal-content').innerHTML = `
+                <div class="text-center py-8">
+                    <div class="w-16 h-16 bg-cyan-500/10 text-cyan-400 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Vector Initialized</h3>
+                    <p class="text-sm text-zinc-400 mb-6">Your request has been successfully routed through the backend coordinator.</p>
+                    <button onclick="closeModal()" class="bg-zinc-800 hover:bg-zinc-700 text-white font-semibold px-6 py-2.5 rounded-xl text-sm transition">
+                        Dismiss
+                    </button>
+                </div>
+            `;
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
